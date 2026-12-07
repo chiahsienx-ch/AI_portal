@@ -28,7 +28,7 @@
 
 | 路徑 | 權限 | 說明 |
 | :--- | :--- | :--- |
-| `portal/**` | **禁止修改** | 前端座艙（星環、PULSE、統一動態流、45° 電路、三頁籤底部面板） |
+| `portal/**` | **禁止修改** | 前端座艙（多色自動擴展 3D 知識星雲、AI 助理定期報告、統一動態流、45° 電路、三頁籤底部面板） |
 | `schemas/*.schema.json` | **禁止修改** | 5 份標準 JSON 合約（供驗證腳本檢核） |
 | `scripts/common_io.ps1` | **禁止修改** | 原子寫檔、TLS 1.2、純內網端點白名單、通用地端 LLM 回應解析 |
 | `scripts/serve.ps1` | **僅可讀** | 零相依 Windows 本機 HTTP 伺服器與背景排程（改埠請改 `config/portal.config.json`） |
@@ -81,7 +81,7 @@
   ```
 - **驗收方式**：執行 `sync_all.bat` → 執行 `scripts\validate_data.ps1` → 執行 `log_dev.bat "Phase 2 完成" "已串接公司 Email/Teams 與內網工具連結"`。
 
-### Phase 3：接通公司內網地端 AI 模型（PULSE 主動簡報 + 對話）
+### Phase 3：接通公司內網地端 AI 模型（AI 助理定期報告 + 對話）
 - **只餵給地端模型的檔案**：
   1. `config/portal.config.json`
   2. `scripts/sync_ai_brain.ps1`
@@ -94,19 +94,20 @@
      - enabled 設為 true
      - endpoint 填入公司內網地端模型端點（例如 http://127.0.0.1:11434/v1/chat/completions 或內網推論伺服器位址）
      - model 填入實際模型名稱
+     - scheduleTimes 依需求設定每日自動彙整報告時段（預設 ["08:30", "13:30", "17:30"]）
      - 若需金鑰，只填 apiKeyEnv 環境變數名稱，絕對不要把金鑰明碼寫進檔案
   2. 保留 minBriefIntervalMinutes (15) 與 onlyRunWhenDataChanged (true) 節流保護，避免過度消耗內網算力。
-  3. 測試執行 powershell -ExecutionPolicy Bypass -File scripts\sync_ai_brain.ps1 -Force 並確認 data/brain.json 通過 validate_data.ps1。
+  3. 測試執行 powershell -ExecutionPolicy Bypass -File scripts\sync_ai_brain.ps1 -Force，確認 data/brain.json 正確產出最新一期 editions[] 並通過 validate_data.ps1。
   ```
-- **驗收方式**：執行 `scripts\sync_ai_brain.ps1 -Force` → 執行 `scripts\validate_data.ps1` → 執行 `log_dev.bat "Phase 3 完成" "已接通內網地端模型並驗證 PULSE 主動簡報與對話"`。
+- **驗收方式**：執行 `scripts\sync_ai_brain.ps1 -Force` → 執行 `scripts\validate_data.ps1` → 執行 `log_dev.bat "Phase 3 完成" "已接通內網地端模型並驗證定期報告與對話"`。
 
 ### Phase 4：啟動常駐座艙與日常檢核
 - 雙擊 `start_portal.bat` 啟動 `http://127.0.0.1:8765/portal/index.html`。
 - 確認畫面左上角顯示 `LIVE`（且不再出現「範例資料」提示）。
 - 測試：
-  1. 滑鼠移至左右工具連結與星環群組，確認 45° 電路僅連線真實同脈絡項目。
-  2. 點選任一 PULSE 主動提示卡，確認底部展開「事項細節」並可一鍵寫回公司 Obsidian。
-  3. 打開「✦ 地端大腦對話」提問，並測試將回覆寫回 `AI_Portal_Insights.md`。
+  1. 切換左側 **「✦ 知識星雲」** 的 `脈絡 / 分組 / 標籤 / 來源`，確認會依 Obsidian 真實資料夾與 `#tags` 自動擴展多色星雲，且滑過工具連結時 45° 電路僅連線真實關聯項目。
+  2. 檢視右上 **「✦ AI 助理定期報告」** 的下次排程倒數、切換不同期別報告，並測試按「存進筆記」一鍵寫回公司 Obsidian。
+  3. 打開底部「✦ 地端大腦對話」提問，並測試將回覆寫回 `AI_Portal_Insights.md`。
 - 最後執行：`log_dev.bat "Phase 4 上線完成" "公司 Windows 環境全面驗收通過"`。
 
 ---
@@ -114,7 +115,7 @@
 ## 四、六大模組標準 Input / Output 規格與完整 JSON 範例
 
 > 所有檔案編碼統一為 **UTF-8（無 BOM）**，時間格式統一為 **ISO-8601（例如 `2026-12-07T20:30:00+08:00`）**。
-> **關聯鍵規則**：跨模組的 `thread`（需對應 `meta.json` 中的 `threads[].id`）與 `tags` 是前端知識星環與 45° 電路自動連線的唯一真實依據。
+> **關聯鍵規則**：跨模組的 `thread`（需對應 `meta.json` 中的 `threads[].id`）、Obsidian 的 `folder`、`wikiLinks` 與 `tags` 是前端 3D 多色知識星雲自動擴展與 45° 電路連線的唯一真實依據。
 
 ### 模組 1：`data/obsidian.json`（對應 `schemas/obsidian.schema.json`）
 - **Input**：公司 Obsidian Vault 內的 `.md` 筆記（由 `scripts/sync_obsidian.ps1` 或 `.py` 唯讀掃描）。
@@ -271,8 +272,8 @@
 ```
 
 ### 模組 6：`data/brain.json`（對應 `schemas/brain.schema.json`）
-- **Input**：由 `scripts/sync_ai_brain.ps1` 讀取 `obsidian.json`、`email.json`、`teams.json` 與公司 Obsidian 外部記憶筆記後生成（內建 15 分鐘冷卻與資料未變動不重跑節流，且支援純規則引擎備援）。
-- **Output 必填欄位**：`source` (`"brain"`), `updatedAt`, `status`, `model`, `headline`, `brief`, `focusThread`, `pulseCards[]`（最多 4 張主動卡片，`dotType`: `"urgent"|"sync"|"risk"|"memory"`）, `priorities[]`, `scheduleSlot`, `memoryCount`。
+- **Input**：由 `scripts/sync_ai_brain.ps1` 讀取 `obsidian.json`、`email.json`、`teams.json` 與公司 Obsidian 外部記憶筆記後生成（內建 15 分鐘冷卻與資料未變動不重跑節流，且支援純規則引擎備援）。每次排程執行會自動將新一期報告置頂加入 `editions[]`（保留最新 5 期）。
+- **Output 必填欄位**：`source` (`"brain"`), `updatedAt`, `status`, `model`, `headline`, `brief`, `focusThread`, `scheduleSlot`, `scheduleTimes[]`, `memoryCount`, `editions[]`（早／午／晚定期報告歷史期別）, `pulseCards[]`（最多 4 張追蹤提醒，`dotType`: `"urgent"|"sync"|"risk"|"memory"`）, `priorities[]`。
 - **可複製 JSON 範例**：
 ```json
 {
@@ -281,10 +282,30 @@
   "status": "ok",
   "model": "qwen2.5:7b-instruct",
   "scheduleSlot": "排程 08:30 / 13:30 / 17:30",
+  "scheduleTimes": ["08:30", "13:30", "17:30"],
   "memoryCount": 4,
-  "headline": "主動脈絡建議：優先回覆 IT 核准回條並確認 Q4 UAT 名單。",
+  "headline": "晚間收尾整理：優先回覆 IT 核准回條並確認 Q4 UAT 名單。",
   "brief": "1. IT 本機測試核准回條需今日回覆。\n2. Q4 UAT 名單明日 14:00 截止。",
   "focusThread": "ai-portal",
+  "editions": [
+    {
+      "id": "ed-20261207-1730",
+      "slot": "17:30",
+      "label": "晚間收尾報告",
+      "generatedAt": "2026-12-07T17:30:00+08:00",
+      "sourceStats": "彙整 4 篇筆記 · 4 封信件 · 4 則 Teams",
+      "summary": "IT 已核准本機測試埠 127.0.0.1:8765，建議下班前回覆回條並對齊 UAT 名單。",
+      "bullets": [
+        {
+          "tag": "需回覆",
+          "text": "回覆 Alex 的本機開發與唯讀同步安全檢核回條。",
+          "targetSource": "email",
+          "targetId": "mail-001",
+          "thread": "ai-portal"
+        }
+      ]
+    }
+  ],
   "pulseCards": [
     {
       "id": "pulse-001",

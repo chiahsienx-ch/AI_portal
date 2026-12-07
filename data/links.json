@@ -1,0 +1,121 @@
+{
+  "source": "links",
+  "updatedAt": "2026-12-07T20:20:00+08:00",
+  "status": "ok",
+  "categories": [
+    {
+      "id": "core",
+      "name": "日常核心入口",
+      "rail": "left",
+      "items": [
+        {
+          "id": "link-001",
+          "title": "Outlook Web",
+          "subtitle": "公司信箱與行事曆",
+          "url": "https://outlook.office.com/",
+          "icon": "mail",
+          "accent": "orange",
+          "thread": "ai-portal",
+          "tags": ["Email", "IT申請", "UAT", "日常"]
+        },
+        {
+          "id": "link-002",
+          "title": "Microsoft Teams",
+          "subtitle": "團隊頻道與會議",
+          "url": "https://teams.microsoft.com/",
+          "icon": "teams",
+          "accent": "blue",
+          "thread": "ai-portal",
+          "tags": ["Teams", "每週同步", "Q4"]
+        },
+        {
+          "id": "link-003",
+          "title": "Obsidian Vault",
+          "subtitle": "開啟本地知識庫",
+          "url": "obsidian://open?vault=WorkVault",
+          "icon": "note",
+          "accent": "orange",
+          "thread": "ai-portal",
+          "tags": ["Obsidian", "架構設計", "Runbook"]
+        },
+        {
+          "id": "link-004",
+          "title": "內網地端模型介面",
+          "subtitle": "公司本機推論服務",
+          "url": "http://127.0.0.1:11434/",
+          "icon": "spark",
+          "accent": "orange",
+          "thread": "ai-portal",
+          "tags": ["Local-AI", "AI-Portal", "Prompt"]
+        },
+        {
+          "id": "link-009",
+          "title": "IT 權限與申請單",
+          "subtitle": "資安與環境審核",
+          "url": "https://example.internal/it-portal",
+          "icon": "shield",
+          "accent": "blue",
+          "thread": "ai-portal",
+          "tags": ["IT申請", "AI-Portal"]
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "name": "專案與維運系統",
+      "rail": "right",
+      "items": [
+        {
+          "id": "link-005",
+          "title": "Q4 專案看板",
+          "subtitle": "里程碑與任務追蹤",
+          "url": "https://example.internal/jira/q4",
+          "icon": "board",
+          "accent": "blue",
+          "thread": "q4-release",
+          "tags": ["Q4", "交付", "里程碑"]
+        },
+        {
+          "id": "link-006",
+          "title": "UAT 測試環境",
+          "subtitle": "驗收預發佈入口",
+          "url": "https://example.internal/uat",
+          "icon": "rocket",
+          "accent": "orange",
+          "thread": "q4-release",
+          "tags": ["Q4", "UAT", "壓測"]
+        },
+        {
+          "id": "link-007",
+          "title": "監控與告警儀表板",
+          "subtitle": "夜間排程健康狀態",
+          "url": "https://example.internal/grafana",
+          "icon": "pulse",
+          "accent": "orange",
+          "thread": "ops-monitor",
+          "tags": ["維運", "排程", "告警"]
+        },
+        {
+          "id": "link-008",
+          "title": "內網文件庫 Wiki",
+          "subtitle": "SOP 與系統架構文件",
+          "url": "https://example.internal/wiki",
+          "icon": "book",
+          "accent": "blue",
+          "thread": "ops-monitor",
+          "tags": ["Runbook", "架構設計", "文件"]
+        },
+        {
+          "id": "link-010",
+          "title": "團隊共用簡報區",
+          "subtitle": "週會與技術分享",
+          "url": "https://example.internal/sharepoint/slides",
+          "icon": "layers",
+          "accent": "blue",
+          "thread": "ai-portal",
+          "tags": ["週會", "每週同步", "壓測"]
+        }
+      ]
+    }
+  ]
+}

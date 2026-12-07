@@ -1,0 +1,26 @@
+{
+  "portalName": "ORBITAL // WORKSPACE",
+  "environment": "demo",
+  "pollIntervalSec": 30,
+  "lastFullSync": "2026-12-07T20:30:00+08:00",
+  "threads": [
+    {
+      "id": "ai-portal",
+      "label": "AI Portal 建置",
+      "accent": "orange",
+      "description": "地端模型整合、標準 JSON 規格與本機輪詢架構"
+    },
+    {
+      "id": "q4-release",
+      "label": "Q4 版本交付",
+      "accent": "blue",
+      "description": "里程碑檢核、跨部門對齊與上線前置作業"
+    },
+    {
+      "id": "ops-monitor",
+      "label": "維運與自動化",
+      "accent": "orange",
+      "description": "每日排程檢查、系統告警追蹤與例行報表"
+    }
+  ]
+}

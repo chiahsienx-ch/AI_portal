@@ -1,0 +1,54 @@
+{
+  "portal": {
+    "title": "ORBITAL // WORK PORTAL",
+    "host": "127.0.0.1",
+    "port": 8765,
+    "pollIntervalSeconds": 30,
+    "backgroundSyncSeconds": 60
+  },
+  "obsidian": {
+    "enabled": true,
+    "vaultPath": "C:\\Users\\YOUR_NAME\\Documents\\ObsidianVault",
+    "vaultName": "WorkVault",
+    "maxNotes": 40,
+    "excludeFolders": [".obsidian", ".trash", "templates", "99_Archive"],
+    "devLogFile": "AI_Portal_DevLog.md",
+    "aiNotesFile": "AI_Portal_Insights.md",
+    "threadKeywords": {
+      "ai-portal": ["portal", "ai", "local", "架構", "模型", "devlog"],
+      "q4-release": ["q4", "release", "交付", "里程碑", "uat", "版本"],
+      "ops-monitor": ["ops", "維運", "監控", "排程", "異常", "runbook"]
+    }
+  },
+  "email": {
+    "enabled": false,
+    "adapter": "scripts/sync_email_template.ps1",
+    "maxItems": 20,
+    "lookbackDays": 7
+  },
+  "teams": {
+    "enabled": false,
+    "adapter": "scripts/sync_teams_template.ps1",
+    "maxItems": 20,
+    "lookbackHours": 48
+  },
+  "dropInbox": {
+    "enabled": true,
+    "emailDir": "inbox_drop/email",
+    "teamsDir": "inbox_drop/teams"
+  },
+  "aiBrain": {
+    "enabled": false,
+    "allowIntranetOnly": true,
+    "provider": "local_chat_http",
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "model": "qwen2.5:7b",
+    "apiKeyEnv": "LOCAL_AI_API_KEY",
+    "timeoutSeconds": 45,
+    "minBriefIntervalMinutes": 15,
+    "onlyRunWhenDataChanged": true,
+    "scheduleTimes": ["08:30", "13:30", "17:30"],
+    "memoryTags": ["memory", "記憶", "pinned", "置頂", "DevLog", "AI-Insights"],
+    "systemPrompt": "你是使用者的主動式個人工作助理大腦。請結合外部 Obsidian 記憶筆記與最新 Email、Teams 動態，用精簡繁體中文提出優先洞察、風險提醒與下一步建議。"
+  }
+}

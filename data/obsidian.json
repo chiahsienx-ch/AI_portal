@@ -1,0 +1,80 @@
+{
+  "source": "obsidian",
+  "updatedAt": "2026-12-07T20:28:00+08:00",
+  "status": "demo",
+  "vaultName": "WorkVault",
+  "stats": {
+    "totalNotes": 142,
+    "openTasks": 6,
+    "updatedToday": 4
+  },
+  "items": [
+    {
+      "id": "obs-001",
+      "title": "地端 AI 工作入口網站：JSON 介面契約與輪詢規劃",
+      "folder": "10_Projects/AI_Portal",
+      "updatedAt": "2026-12-07T19:50:00+08:00",
+      "summary": "前端與資料來源完全解耦，公司端 Local AI 僅需維護轉接腳本並輸出標準 JSON。",
+      "content": "核心設計原則：\n1. 零打包靜態網頁，Windows 免安裝直接執行。\n2. 前端每 30 秒自動輪詢 data/*.json，寫檔全採原子替換。\n3. 嚴格純內網運行，地端 AI 簡報具 15 分鐘冷卻與變動觸發節流。\n4. 所有項目共用 thread 與 tags，自動串聯左右工具連結與知識星環。",
+      "tags": ["AI-Portal", "架構設計", "Local-AI"],
+      "wikiLinks": ["常用 Prompt 範本：給公司地端模型的短指令集", "Q4 版本交付檢核清單與風險追蹤"],
+      "thread": "ai-portal",
+      "pinned": true,
+      "tasks": [
+        { "text": "執行 probe_env.bat 確認公司環境可用方案", "done": false },
+        { "text": "設定公司 Obsidian Vault 路徑與 DevLog 寫回", "done": false },
+        { "text": "完成 5 份 JSON Schema 與原子寫檔工具", "done": true }
+      ],
+      "url": "obsidian://open?vault=WorkVault&file=10_Projects%2FAI_Portal%2FArchitecture"
+    },
+    {
+      "id": "obs-002",
+      "title": "Q4 版本交付檢核清單與風險追蹤",
+      "folder": "10_Projects/Q4_Release",
+      "updatedAt": "2026-12-07T18:20:00+08:00",
+      "summary": "整理 12 月中旬上線前的驗收項目、回滾步驟與各模組負責人對齊結果。",
+      "content": "目前進度：核心 API 整合已完成 85%，效能壓測報告已上傳共用區。\n\n主要關注風險：\n- 第三方憑證預計下週到期，需提前與資安窗口換發。\n- 週報資料同步在尖峰時段延遲偏高，規劃改為增量同步。",
+      "tags": ["Q4", "Release", "里程碑"],
+      "wikiLinks": ["地端 AI 工作入口網站：JSON 介面契約與輪詢規劃", "夜間批次報表異常排除紀錄"],
+      "thread": "q4-release",
+      "pinned": true,
+      "tasks": [
+        { "text": "回覆 Evelyn 確認 UAT 測試帳號清單", "done": false },
+        { "text": "簽核 Kevin 上傳的效能壓測報告", "done": false }
+      ],
+      "url": "obsidian://open?vault=WorkVault&file=10_Projects%2FQ4_Release%2FChecklist"
+    },
+    {
+      "id": "obs-003",
+      "title": "夜間批次報表異常排除紀錄",
+      "folder": "20_Operations/Runbooks",
+      "updatedAt": "2026-12-07T15:10:00+08:00",
+      "summary": "紀錄凌晨 03:00 排程逾時原因與重試機制調整方案，已補上自動告警通知。",
+      "content": "根因分析：來源資料庫維護時間重疊導致連線中斷。\n處理方式：排程延後至 03:30，並加入 3 次指數退避重試。\n後續：明早 09:00 複查夜間報表日誌，連續觀察 3 天。",
+      "tags": ["維運", "排程", "Runbook"],
+      "wikiLinks": ["Q4 版本交付檢核清單與風險追蹤"],
+      "thread": "ops-monitor",
+      "pinned": false,
+      "tasks": [
+        { "text": "明早 09:00 複查夜間報表執行日誌", "done": false }
+      ],
+      "url": "obsidian://open?vault=WorkVault&file=20_Operations%2FRunbooks%2FBatch_Fix"
+    },
+    {
+      "id": "obs-004",
+      "title": "常用 Prompt 範本：給公司地端模型的短指令集",
+      "folder": "30_Resources/AI_Prompts",
+      "updatedAt": "2026-12-07T11:35:00+08:00",
+      "summary": "收錄四階段交接、限制修改範圍與強制寫回 DevLog 的精簡指令。",
+      "content": "針對參數較小的地端模型：\n1. 分 Phase 1~4 進行，每次只餵 2~3 份檔案。\n2. 明確禁止修改 portal/ 資料夾。\n3. 改完必跑 validate_data.ps1 並用 log_dev.bat 寫回公司 Obsidian。",
+      "tags": ["Local-AI", "Prompt", "AI-Portal"],
+      "wikiLinks": ["地端 AI 工作入口網站：JSON 介面契約與輪詢規劃"],
+      "thread": "ai-portal",
+      "pinned": false,
+      "tasks": [
+        { "text": "補充公司內網 Teams 投遞格式範例", "done": false }
+      ],
+      "url": "obsidian://open?vault=WorkVault&file=30_Resources%2FAI_Prompts%2FLocal_Model_Tips"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BrainData",
+  "description": "Standard JSON contract for data/brain.json (Proactive Pulse + Local AI Brain).",
+  "type": "object",
+  "required": ["source", "updatedAt", "status", "headline", "priorities"],
+  "properties": {
+    "source": { "const": "brain" },
+    "updatedAt": { "type": "string" },
+    "status": { "type": "string", "enum": ["ok", "warning", "error", "demo"] },
+    "model": { "type": "string" },
+    "scheduleSlot": { "type": "string" },
+    "memoryCount": { "type": "integer" },
+    "headline": { "type": "string" },
+    "brief": { "type": "string" },
+    "focusThread": { "type": "string" },
+    "pulseCards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "dotType", "category", "title", "insight"],
+        "properties": {
+          "id": { "type": "string" },
+          "dotType": { "type": "string", "enum": ["urgent", "memory", "risk", "sync"] },
+          "category": { "type": "string" },
+          "title": { "type": "string" },
+          "insight": { "type": "string" },
+          "memoryRef": { "type": "string" },
+          "targetSource": { "type": "string", "enum": ["obsidian", "email", "teams", "links"] },
+          "targetId": { "type": "string" },
+          "thread": { "type": "string" }
+        }
+      }
+    },
+    "priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "reason"],
+        "properties": {
+          "title": { "type": "string" },
+          "reason": { "type": "string" },
+          "targetSource": { "type": "string", "enum": ["obsidian", "email", "teams", "links"] },
+          "targetId": { "type": "string" },
+          "thread": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "source": "brain",
+  "updatedAt": "2026-12-07T20:30:00+08:00",
+  "status": "demo",
+  "model": "local-rule-preview",
+  "scheduleSlot": "排程 08:30 / 13:30 / 17:30",
+  "memoryCount": 4,
+  "headline": "主動脈絡建議：IT 測試環境已核准，優先回覆回條並備妥明早 10:00 Claire 同步畫面。",
+  "brief": "結合 4 篇 Obsidian 外部記憶筆記與近期信件／Teams 動態：\n1. AI Portal 本機測試權限已核准，回覆檢核回條後即可在公司電腦啟用。\n2. Q4 交付 UAT 名單與壓測報告須於明日 14:00 前對齊簽核。\n3. 夜間批次排程已調整至 03:30 並恢復正常，明早 09:00 複查日誌即可。",
+  "focusThread": "ai-portal",
+  "pulseCards": [
+    {
+      "id": "pulse-001",
+      "dotType": "urgent",
+      "category": "主動待辦提醒",
+      "title": "回覆 Alex 的本機測試環境安全檢核回條",
+      "insight": "IT 已核准 127.0.0.1:8765 本機埠與唯讀腳本，回覆後即可於公司環境啟用。",
+      "memoryRef": "記憶《JSON 介面契約與輪詢規劃》",
+      "targetSource": "email",
+      "targetId": "mail-001",
+      "thread": "ai-portal"
+    },
+    {
+      "id": "pulse-002",
+      "dotType": "sync",
+      "category": "會議前置準備",
+      "title": "明早 10:00 Claire 同步：展示座艙與地端手冊",
+      "insight": "Claire 於 Core-Eng @提及確認地端整合進度，建議備妥主畫面與交接清單。",
+      "memoryRef": "記憶《給公司地端模型的短指令集》",
+      "targetSource": "teams",
+      "targetId": "teams-001",
+      "thread": "ai-portal"
+    },
+    {
+      "id": "pulse-003",
+      "dotType": "risk",
+      "category": "截止風險對齊",
+      "title": "明日 14:00 前確認 Q4 UAT 名單與壓測簽核",
+      "insight": "Evelyn 來信催收 UAT 測試帳號，同時 Kevin 已上傳效能壓測報告待確認。",
+      "memoryRef": "記憶《Q4 版本交付檢核清單》",
+      "targetSource": "email",
+      "targetId": "mail-002",
+      "thread": "q4-release"
+    },
+    {
+      "id": "pulse-004",
+      "dotType": "memory",
+      "category": "維運記憶追蹤",
+      "title": "明早 09:00 複查 03:30 夜間批次新排程日誌",
+      "insight": "對照 Runbook 紀錄，新排程與 3 次重試機制剛生效，建議連續觀察 3 天。",
+      "memoryRef": "記憶《夜間批次報表異常排除紀錄》",
+      "targetSource": "obsidian",
+      "targetId": "obs-003",
+      "thread": "ops-monitor"
+    }
+  ],
+  "priorities": [
+    {
+      "title": "回覆 IT 環境核准回條並鎖定唯讀權限",
+      "reason": "Email 標記高優先且需處理，影響公司端啟動",
+      "targetSource": "email",
+      "targetId": "mail-001",
+      "thread": "ai-portal"
+    },
+    {
+      "title": "準備明早 10:00 Teams 同步截圖與 JSON 契約",
+      "reason": "Claire 於 Core-Eng 頻道 @提及確認進度",
+      "targetSource": "teams",
+      "targetId": "teams-001",
+      "thread": "ai-portal"
+    },
+    {
+      "title": "明日 14:00 前確認 Q4 UAT 測試帳號清單",
+      "reason": "跨 Email 與 Obsidian 檢核清單的雙重待辦",
+      "targetSource": "email",
+      "targetId": "mail-002",
+      "thread": "q4-release"
+    }
+  ]
+}

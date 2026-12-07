@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EmailData",
+  "description": "Standard JSON contract for data/email.json.",
+  "type": "object",
+  "required": ["source", "updatedAt", "status", "items"],
+  "properties": {
+    "source": { "const": "email" },
+    "updatedAt": { "type": "string" },
+    "status": { "type": "string", "enum": ["ok", "warning", "error", "demo"] },
+    "unreadCount": { "type": "integer" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subject", "sender", "receivedAt", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "subject": { "type": "string" },
+          "sender": { "type": "string" },
+          "receivedAt": { "type": "string" },
+          "unread": { "type": "boolean" },
+          "priority": { "type": "string", "enum": ["high", "normal", "low"] },
+          "actionRequired": { "type": "boolean" },
+          "summary": { "type": "string" },
+          "body": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "thread": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    }
+  }
+}

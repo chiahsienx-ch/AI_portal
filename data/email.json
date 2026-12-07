@@ -1,0 +1,64 @@
+{
+  "source": "email",
+  "updatedAt": "2026-12-07T20:29:00+08:00",
+  "status": "demo",
+  "unreadCount": 3,
+  "items": [
+    {
+      "id": "mail-001",
+      "subject": "Re: 本機開發環境與唯讀介面申請核准通知",
+      "sender": "Alex Lin <alex.lin@company.internal>",
+      "receivedAt": "2026-12-07T19:55:00+08:00",
+      "unread": true,
+      "priority": "high",
+      "actionRequired": true,
+      "summary": "已核准本機 127.0.0.1:8765 測試埠與 PowerShell 本地腳本執行，請確認安全檢核回條。",
+      "body": "Hi Mason,\n\n你申請的本機工作入口工具環境已審核通過，限於 127.0.0.1 本機存取，不得對外開放埠口。資料串接請優先採用唯讀方式，完成初版後請再同步給資安窗口，感謝！",
+      "tags": ["AI-Portal", "IT申請"],
+      "thread": "ai-portal",
+      "url": "https://outlook.office.com/mail/"
+    },
+    {
+      "id": "mail-002",
+      "subject": "[Action Required] Q4 交付 UAT 驗收名單最終確認",
+      "sender": "Evelyn Wu <evelyn.wu@company.internal>",
+      "receivedAt": "2026-12-07T17:40:00+08:00",
+      "unread": true,
+      "priority": "high",
+      "actionRequired": true,
+      "summary": "請於明日 14:00 前確認測試帳號與回報窗口，週四將正式開啟 UAT 階段。",
+      "body": "各位好，附上 Q4 版本 UAT 驗收時程與測試帳號總表，請各模組負責人於明日下午兩點前回覆確認是否有遺漏權限。",
+      "tags": ["Q4", "UAT", "交付"],
+      "thread": "q4-release",
+      "url": "https://outlook.office.com/mail/"
+    },
+    {
+      "id": "mail-003",
+      "subject": "每日系統健康度摘要 — 夜間批次任務已恢復正常",
+      "sender": "Ops Monitor Bot <ops-alert@company.internal>",
+      "receivedAt": "2026-12-07T15:05:00+08:00",
+      "unread": true,
+      "priority": "normal",
+      "actionRequired": false,
+      "summary": "今日補跑任務 12/12 全數成功，平均回應時間 184ms，無未結告警。",
+      "body": "批次任務狀態：12/12 成功\n錯誤率：0.00%\n下一次自動排程時間：明日 03:30 +08:00",
+      "tags": ["維運", "告警"],
+      "thread": "ops-monitor",
+      "url": "https://outlook.office.com/mail/"
+    },
+    {
+      "id": "mail-004",
+      "subject": "週會資料預覽：地端 AI 工作流效率分享",
+      "sender": "David Kuo <david.kuo@company.internal>",
+      "receivedAt": "2026-12-07T10:20:00+08:00",
+      "unread": false,
+      "priority": "normal",
+      "actionRequired": false,
+      "summary": "整理了團隊目前使用地端模型輔助撰寫腳本的案例，預計本週五例會討論。",
+      "body": "Hi 大家，這份簡報彙整了地端模型適合處理的格式化與轉檔任務，歡迎先補充大家最耗時的手動流程。",
+      "tags": ["AI-Portal", "週會"],
+      "thread": "ai-portal",
+      "url": "https://outlook.office.com/mail/"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TeamsData",
+  "description": "Standard JSON contract for data/teams.json.",
+  "type": "object",
+  "required": ["source", "updatedAt", "status", "items"],
+  "properties": {
+    "source": { "const": "teams" },
+    "updatedAt": { "type": "string" },
+    "status": { "type": "string", "enum": ["ok", "warning", "error", "demo"] },
+    "unreadMentions": { "type": "integer" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "channel", "sender", "timestamp", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "channel": { "type": "string" },
+          "sender": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "mentionedMe": { "type": "boolean" },
+          "summary": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "thread": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    }
+  }
+}

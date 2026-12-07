@@ -1,0 +1,52 @@
+{
+  "source": "teams",
+  "updatedAt": "2026-12-07T20:29:30+08:00",
+  "status": "demo",
+  "unreadMentions": 2,
+  "items": [
+    {
+      "id": "teams-001",
+      "channel": "Core-Eng / AI 工具導入",
+      "sender": "Claire Chen",
+      "timestamp": "2026-12-07T20:02:00+08:00",
+      "mentionedMe": true,
+      "summary": "@Mason 明天 10:00 同步一下工作 Portal 的介面跟 JSON 規格，方便先看這版嗎？",
+      "tags": ["AI-Portal", "每週同步"],
+      "thread": "ai-portal",
+      "url": "https://teams.microsoft.com/"
+    },
+    {
+      "id": "teams-002",
+      "channel": "Q4-Release / 交付戰情室",
+      "sender": "Kevin Tsai",
+      "timestamp": "2026-12-07T18:18:00+08:00",
+      "mentionedMe": true,
+      "summary": "@Mason 效能測試報告已放進共用文件夾，麻煩對照檢核清單補上簽核狀態。",
+      "tags": ["Q4", "壓測"],
+      "thread": "q4-release",
+      "url": "https://teams.microsoft.com/"
+    },
+    {
+      "id": "teams-003",
+      "channel": "SRE-Ops / 系統通知",
+      "sender": "Automation Bot",
+      "timestamp": "2026-12-07T14:32:00+08:00",
+      "mentionedMe": false,
+      "summary": "排程時間已套用新設定 (03:30 +08:00)，指數退避重試策略啟用中。",
+      "tags": ["維運", "排程"],
+      "thread": "ops-monitor",
+      "url": "https://teams.microsoft.com/"
+    },
+    {
+      "id": "teams-004",
+      "channel": "Core-Eng / 技術分享",
+      "sender": "Ryan Ho",
+      "timestamp": "2026-12-07T11:15:00+08:00",
+      "mentionedMe": false,
+      "summary": "公司內網已更新地端模型的本機 HTTP 推論端點，之後做摘要腳本可以直接呼叫內網服務。",
+      "tags": ["AI-Portal", "Local-AI"],
+      "thread": "ai-portal",
+      "url": "https://teams.microsoft.com/"
+    }
+  ]
+}

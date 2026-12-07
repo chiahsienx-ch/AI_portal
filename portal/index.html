@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBITAL // WORKSPACE</title>
+  <link rel="stylesheet" href="./styles/space-theme.css" />
+</head>
+<body>
+  <!-- Layer 0: Calm Deep-Space Starfield -->
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <!-- Layer 1: Understated 45-deg PCB Real-Data Connection Overlay -->
+  <svg id="beam-svg" aria-hidden="true"></svg>
+
+  <!-- Layer 2: Single-Viewport Zero-Scroll Cockpit -->
+  <div id="app-shell" class="app-shell">
+    <!-- Top Slim Command Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" title="ORBITAL // WORKSPACE V2.0">
+          <span class="brand-ring" aria-hidden="true"></span>
+          <span class="brand-name">ORBITAL</span>
+          <span class="brand-sep">//</span>
+          <span class="brand-sub">WORKSPACE</span>
+        </div>
+        <span id="live-clock" class="mono-pill">--:--:--</span>
+        <span id="env-badge" class="status-badge is-preview">PREVIEW</span>
+        <span id="demo-hint" class="hint-badge is-hidden" title="尚未連入公司真實資料，請依 AI_HANDOFF.md 完成 Phase 1~2 設定">範例資料</span>
+      </div>
+
+      <!-- 3 Real-Data KPIs Only -->
+      <div class="topbar-kpis" aria-label="即時工作統計">
+        <div class="kpi-chip" title="目前匯入之筆記、信件與 Teams 總筆數">
+          <span class="kpi-label">資料</span>
+          <strong id="kpi-total" class="kpi-val">--</strong>
+        </div>
+        <div class="kpi-chip is-orange" title="未完成待辦、需處理信件與 @提及總計">
+          <span class="kpi-label">待辦</span>
+          <strong id="kpi-action" class="kpi-val">--</strong>
+        </div>
+        <div class="kpi-chip is-blue" title="跨來源脈絡與外部連結之真實關聯數">
+          <span class="kpi-label">關聯</span>
+          <strong id="kpi-links" class="kpi-val">--</strong>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <label class="search-box" aria-label="全域搜尋">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="global-search" type="search" placeholder="搜尋筆記、信件、Teams..." autocomplete="off" />
+          <kbd>Ctrl K</kbd>
+        </label>
+
+        <div class="poll-control" title="背景資料輪詢週期">
+          <span id="poll-dot" class="live-dot"></span>
+          <select id="poll-interval" aria-label="輪詢間隔">
+            <option value="15">15s</option>
+            <option value="30" selected>30s</option>
+            <option value="60">60s</option>
+            <option value="300">5m</option>
+            <option value="0">暫停</option>
+          </select>
+        </div>
+
+        <button id="btn-motion" type="button" class="ghost-btn" title="切換動態與節能模式">
+          ✦ 動態
+        </button>
+
+        <button id="btn-sync" type="button" class="primary-btn" title="立即重新同步所有本機資料">
+          <span class="sync-icon" aria-hidden="true">↻</span> 同步
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Cockpit -->
+    <main class="cockpit">
+      <!-- Left Rail: Core Daily Links -->
+      <aside class="rail rail-left" aria-label="日常核心入口">
+        <div class="rail-header">
+          <span class="rail-eyebrow">LEFT DECK</span>
+          <span id="rail-left-title" class="rail-title">日常核心入口</span>
+        </div>
+        <div id="rail-left-links" class="rail-list"></div>
+      </aside>
+
+      <!-- Center Main Stage: 42% 3D Knowledge Torus | 58% Pulse + Unified Stream -->
+      <section class="center-stage">
+        <!-- Left Column: 3D Real-Data Knowledge Torus -->
+        <article id="torus-panel" class="glass-panel torus-panel" aria-label="知識星環">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <span class="panel-sigil is-orange">◎</span>
+              <h2 class="panel-title">知識星環</h2>
+              <span id="torus-summary" class="panel-meta">--</span>
+            </div>
+            <div class="segmented" role="tablist" aria-label="星環分群模式">
+              <button type="button" class="seg-btn is-active" data-torus-mode="thread" role="tab" aria-selected="true">按脈絡</button>
+              <button type="button" class="seg-btn" data-torus-mode="source" role="tab" aria-selected="false">按來源</button>
+            </div>
+          </div>
+
+          <div class="torus-viewport">
+            <canvas id="torus-canvas"></canvas>
+            <div id="torus-callouts" class="torus-callouts"></div>
+            <div id="torus-readout" class="torus-readout"></div>
+          </div>
+
+          <div class="torus-footer">
+            <div id="nebula-proportion-bar" class="proportion-bar" aria-label="真實分佈比例"></div>
+            <div id="nebula-legend" class="proportion-legend"></div>
+          </div>
+        </article>
+
+        <!-- Right Column: Proactive Pulse + Unified Stream -->
+        <div class="right-column">
+          <!-- Top: Proactive Pulse Assistant -->
+          <article id="ai-brain-bar" class="glass-panel pulse-panel" aria-label="PULSE 主動助理">
+            <div class="panel-header pulse-header">
+              <div class="panel-title-wrap">
+                <span class="panel-sigil is-orange">✦</span>
+                <h2 class="panel-title">PULSE 主動助理</h2>
+                <span id="pulse-schedule" class="meta-chip" title="背景排程簡報時段">--</span>
+                <span id="pulse-memory-count" class="meta-chip is-blue" title="已檢索公司 Obsidian 外部記憶篇數">❖ -- 記憶</span>
+                <span id="pulse-model" class="meta-chip is-muted">--</span>
+              </div>
+              <div class="pulse-actions">
+                <button id="btn-restore-dismissed" type="button" class="mini-btn is-hidden" title="恢復今日已收起的提示">復原已收起</button>
+                <button id="btn-refresh-brief" type="button" class="mini-btn" title="立即觸發地端 AI 重新整理簡報">刷新</button>
+                <button id="btn-open-chat" type="button" class="mini-btn is-accent" title="開啟地端大腦對話">對話</button>
+                <button id="btn-open-ingest" type="button" class="mini-btn" title="快速貼入訊息或寫回 Obsidian">貼入 / 寫回</button>
+              </div>
+            </div>
+
+            <!-- Live Rotating Real-Data Ticker -->
+            <div id="pulse-ticker" class="pulse-ticker">
+              <span class="ticker-dot" aria-hidden="true"></span>
+              <button id="ticker-text" type="button" class="ticker-text" title="點擊檢視對應事項或完整簡報">載入主動脈絡中...</button>
+              <div class="ticker-nav">
+                <span id="ticker-index" class="ticker-index">1/1</span>
+                <button id="btn-ticker-prev" type="button" class="icon-mini" aria-label="上一則">‹</button>
+                <button id="btn-ticker-next" type="button" class="icon-mini" aria-label="下一則">›</button>
+              </div>
+            </div>
+
+            <!-- 2x2 Proactive Briefing Cards -->
+            <div id="pulse-cards-grid" class="pulse-cards-grid"></div>
+          </article>
+
+          <!-- Bottom: Unified Stream (Obsidian + Email + Teams) -->
+          <article id="panel-stream" class="glass-panel stream-panel" aria-label="統一事項與動態流">
+            <div class="panel-header stream-header">
+              <div class="panel-title-wrap">
+                <span class="panel-sigil is-blue">◈</span>
+                <h2 class="panel-title">統一事項與動態流</h2>
+                <span id="stream-count" class="panel-meta">--</span>
+              </div>
+              <div class="filter-pills" id="source-filters" role="tablist" aria-label="來源篩選">
+                <button type="button" class="pill-btn is-active" data-source-filter="all">全部</button>
+                <button type="button" class="pill-btn" data-source-filter="obsidian">❖ 筆記</button>
+                <button type="button" class="pill-btn" data-source-filter="email">✉ Mail</button>
+                <button type="button" class="pill-btn" data-source-filter="teams">◈ Teams</button>
+                <button type="button" class="pill-btn is-orange" data-source-filter="action">需處理</button>
+              </div>
+            </div>
+
+            <!-- Inline Thread Orbit Bar -->
+            <div id="thread-orbit-bar" class="thread-orbit-bar" aria-label="工作脈絡篩選"></div>
+
+            <!-- Scrollable Unified Cards -->
+            <div id="stream-list" class="stream-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right Rail: Project & Ops Links -->
+      <aside class="rail rail-right" aria-label="專案與維運系統">
+        <div class="rail-header">
+          <span class="rail-eyebrow">RIGHT DECK</span>
+          <span id="rail-right-title" class="rail-title">專案與維運系統</span>
+        </div>
+        <div id="rail-right-links" class="rail-list"></div>
+      </aside>
+    </main>
+
+    <!-- Bottom Expandable 3-Tab Deck -->
+    <footer id="bottom-dock" class="bottom-dock is-collapsed" aria-label="細節與地端互動面板">
+      <div class="dock-bar">
+        <div class="dock-tabs" role="tablist">
+          <button type="button" class="dock-tab is-active" data-dock-tab="detail" role="tab">事項細節</button>
+          <button type="button" class="dock-tab" data-dock-tab="chat" role="tab">✦ 地端大腦對話</button>
+          <button type="button" class="dock-tab" data-dock-tab="ingest" role="tab">⚡ 貼入 / 寫回</button>
+        </div>
+
+        <div id="dock-status-text" class="dock-status-text">點選任一卡片、脈絡或工具連結，即可於此檢視細節與電路關聯</div>
+
+        <div class="dock-controls">
+          <span id="last-sync-label" class="mono-muted">上次同步 --</span>
+          <button id="btn-dock-toggle" type="button" class="mini-btn" aria-expanded="false">展開 ▲</button>
+        </div>
+      </div>
+
+      <div class="dock-body">
+        <!-- Tab 1: Item Detail -->
+        <div id="tab-detail" class="dock-pane is-active">
+          <div id="detail-content" class="detail-grid">
+            <div class="empty-state">尚未選取事項。點擊星環脈絡、PULSE 卡片或動態流任一項目即可檢視完整內容與關聯脈絡。</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Local AI Brain Chat -->
+        <div id="tab-chat" class="dock-pane">
+          <div class="chat-layout">
+            <div class="chat-brief-col">
+              <div class="sub-eyebrow">地端主動簡報 &amp; 優先行動</div>
+              <div id="chat-brief-text" class="brief-body"></div>
+              <div id="chat-priorities" class="priority-list"></div>
+            </div>
+
+            <div class="chat-convo-col">
+              <div id="chat-messages" class="chat-messages"></div>
+              <div class="chat-quick-prompts">
+                <button type="button" class="quick-chip" data-prompt="今天最急的 3 件事是什麼？">今天最急 3 件事</button>
+                <button type="button" class="quick-chip" data-prompt="整理目前所有跨來源的未完成待辦與風險">跨來源待辦風險</button>
+                <button type="button" class="quick-chip" data-prompt="幫我擬一份明早 10:00 同步會議的 3 點重點">明早同步 3 點重點</button>
+              </div>
+              <form id="chat-form" class="chat-input-row">
+                <input id="chat-input" type="text" placeholder="向公司內網地端模型提問（自動帶入目前脈絡資料）..." autocomplete="off" />
+                <button type="submit" class="primary-btn">送出</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Quick Ingest & Write-back to Obsidian -->
+        <div id="tab-ingest" class="dock-pane">
+          <div class="ingest-layout">
+            <form id="form-ingest" class="ingest-card">
+              <div class="sub-eyebrow">⚡ 快速貼入 Email / Teams（無 API 備援入口）</div>
+              <div class="form-row-2">
+                <select id="ingest-target" aria-label="目標來源">
+                  <option value="email">匯入至 Email</option>
+                  <option value="teams">匯入至 Teams</option>
+                </select>
+                <select id="ingest-thread" aria-label="所屬脈絡"></select>
+              </div>
+              <div class="form-row-2">
+                <input id="ingest-title" type="text" placeholder="主旨或頻道（選填，預設取首行）" />
+                <input id="ingest-sender" type="text" placeholder="寄件者 / 發言人（選填）" />
+              </div>
+              <textarea id="ingest-raw" rows="3" placeholder="直接貼上 Outlook 信件或 Teams 對話文字，按匯入即刻寫入 data/*.json 並更新星環..."></textarea>
+              <div class="form-footer">
+                <span id="ingest-feedback" class="form-feedback"></span>
+                <button type="submit" class="primary-btn">立即匯入</button>
+              </div>
+            </form>
+
+            <form id="form-obsidian" class="ingest-card">
+              <div class="sub-eyebrow">📝 寫回公司 Obsidian（純附加，絕不覆寫原檔）</div>
+              <div class="form-row-2">
+                <select id="obs-target" aria-label="寫入目標檔案">
+                  <option value="devlog">寫入開發進度日誌 (AI_Portal_DevLog.md)</option>
+                  <option value="ai">寫入 AI 洞察記憶 (AI_Portal_Insights.md)</option>
+                </select>
+                <select id="obs-thread" aria-label="關聯脈絡"></select>
+              </div>
+              <input id="obs-title" type="text" placeholder="紀錄標題（例如：Phase 2 Email 同步驗證完成）" />
+              <textarea id="obs-details" rows="3" placeholder="紀錄細節、決策或下一步行動..."></textarea>
+              <div class="form-footer">
+                <span id="obs-feedback" class="form-feedback"></span>
+                <button type="submit" class="primary-btn is-blue-btn">寫回公司 Obsidian</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Zero-Build Scripts (100% Offline-Safe) -->
+  <script src="../data/fallback-data.js"></script>
+  <script src="./js/space-canvas.js"></script>
+  <script src="./js/beam-engine.js"></script>
+  <script src="./js/knowledge-graph.js"></script>
+  <script src="./js/data-poller.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

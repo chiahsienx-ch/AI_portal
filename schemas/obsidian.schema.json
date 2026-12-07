@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ObsidianData",
+  "description": "Standard JSON contract for data/obsidian.json.",
+  "type": "object",
+  "required": ["source", "updatedAt", "status", "items"],
+  "properties": {
+    "source": { "const": "obsidian" },
+    "updatedAt": { "type": "string" },
+    "status": { "type": "string", "enum": ["ok", "warning", "error", "demo"] },
+    "vaultName": { "type": "string" },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "totalNotes": { "type": "integer" },
+        "openTasks": { "type": "integer" },
+        "updatedToday": { "type": "integer" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "updatedAt", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "folder": { "type": "string" },
+          "updatedAt": { "type": "string" },
+          "summary": { "type": "string" },
+          "content": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "wikiLinks": { "type": "array", "items": { "type": "string" } },
+          "thread": { "type": "string" },
+          "pinned": { "type": "boolean" },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "done"],
+              "properties": {
+                "text": { "type": "string" },
+                "done": { "type": "boolean" }
+              }
+            }
+          },
+          "url": { "type": "string" }
+        }
+      }
+    }
+  }
+}

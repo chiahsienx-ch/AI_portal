@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LinksData",
+  "description": "Standard JSON contract for data/links.json.",
+  "type": "object",
+  "required": ["source", "updatedAt", "status", "categories"],
+  "properties": {
+    "source": { "const": "links" },
+    "updatedAt": { "type": "string" },
+    "status": { "type": "string", "enum": ["ok", "warning", "error", "demo"] },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "items"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "rail": { "type": "string", "enum": ["left", "right"] },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "title", "url"],
+              "properties": {
+                "id": { "type": "string" },
+                "title": { "type": "string" },
+                "subtitle": { "type": "string" },
+                "url": { "type": "string" },
+                "icon": { "type": "string" },
+                "accent": { "type": "string", "enum": ["orange", "blue"] },
+                "thread": { "type": "string" },
+                "tags": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

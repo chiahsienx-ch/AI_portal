@@ -1,0 +1,15 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Atomic write temp files
+*.tmp
+*.tmp.*
+
+# Company-specific runtime outputs (never commit sensitive company data)
+ENV_REPORT.md
+inbox_drop/email/*
+!inbox_drop/email/.gitkeep
+inbox_drop/teams/*
+!inbox_drop/teams/.gitkeep

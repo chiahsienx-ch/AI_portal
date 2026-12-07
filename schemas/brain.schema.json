@@ -10,10 +10,40 @@
     "status": { "type": "string", "enum": ["ok", "warning", "error", "demo"] },
     "model": { "type": "string" },
     "scheduleSlot": { "type": "string" },
+    "scheduleTimes": { "type": "array", "items": { "type": "string" } },
     "memoryCount": { "type": "integer" },
     "headline": { "type": "string" },
     "brief": { "type": "string" },
     "focusThread": { "type": "string" },
+    "editions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "slot", "label", "generatedAt", "summary", "bullets"],
+        "properties": {
+          "id": { "type": "string" },
+          "slot": { "type": "string" },
+          "label": { "type": "string" },
+          "generatedAt": { "type": "string" },
+          "sourceStats": { "type": "string" },
+          "summary": { "type": "string" },
+          "bullets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "tag": { "type": "string" },
+                "text": { "type": "string" },
+                "targetSource": { "type": "string", "enum": ["obsidian", "email", "teams", "links"] },
+                "targetId": { "type": "string" },
+                "thread": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
     "pulseCards": {
       "type": "array",
       "items": {

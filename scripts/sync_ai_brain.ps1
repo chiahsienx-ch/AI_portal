@@ -169,11 +169,64 @@ if ($AiCfg -and $AiCfg.enabled -and $AiCfg.endpoint) {
   }
 }
 
+$NowDt = Get-Date
+$SlotHHmm = $NowDt.ToString("HH:mm")
+$Hour = $NowDt.Hour
+$EdLabel = if ($Hour -lt 11) { "晨間重點早報" } elseif ($Hour -lt 16) { "午間脈絡更新" } else { "晚間收尾報告" }
+
+$ObsCnt = if ($Obs -and $Obs.items) { @($Obs.items).Count } else { 0 }
+$EmlCnt = if ($Eml -and $Eml.items) { @($Eml.items).Count } else { 0 }
+$TmsCnt = if ($Tms -and $Tms.items) { @($Tms.items).Count } else { 0 }
+
+$EdBullets = @()
+$RawBriefLines = ($Brief -split "`r?`n") | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" -and $_ -notmatch "^（規則引擎" }
+$IdxB = 0
+foreach ($Pr in ($Priorities | Select-Object -First 3)) {
+  $CleanText = if ($IdxB -lt $RawBriefLines.Count -and $UsedModel -ne "local-rule-engine") {
+    ($RawBriefLines[$IdxB] -replace "^[\d\.\-\•\s]+", "")
+  } else {
+    "$($Pr.title) — $($Pr.reason)"
+  }
+  $EdBullets += [ordered]@{
+    tag          = if ($Pr.targetSource -eq "email") { "信件重點" } elseif ($Pr.targetSource -eq "teams") { "頻道對齊" } else { "記憶追蹤" }
+    text         = $CleanText
+    targetSource = $Pr.targetSource
+    targetId     = $Pr.targetId
+    thread       = $Pr.thread
+  }
+  $IdxB++
+}
+if ($EdBullets.Count -eq 0) {
+  $EdBullets += [ordered]@{ tag = "例行同步"; text = $Headline }
+}
+
+$NewEdition = [ordered]@{
+  id          = "ed-" + $NowDt.ToString("yyyyMMdd-HHmm")
+  slot        = $SlotHHmm
+  label       = $EdLabel
+  generatedAt = $NowDt.ToString("o")
+  sourceStats = "彙整 $ObsCnt 篇筆記 · $EmlCnt 封信件 · $TmsCnt 則 Teams"
+  summary     = $Headline
+  bullets     = $EdBullets
+}
+
+$PrevEditions = @()
+if (Test-Path $OutPath) {
+  try {
+    $OldBrain = Get-Content -Path $OutPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($OldBrain -and $OldBrain.editions) {
+      $PrevEditions = @($OldBrain.editions | Where-Object { $_.id -ne $NewEdition.id } | Select-Object -First 4)
+    }
+  } catch {}
+}
+$AllEditions = @($NewEdition) + $PrevEditions
+$ScheduleTimesArr = if ($AiCfg -and $AiCfg.scheduleTimes) { @($AiCfg.scheduleTimes) } else { @("08:30", "13:30", "17:30") }
+
 $Payload = [ordered]@{
-  source = "brain"; updatedAt = (Get-Date).ToString("o"); status = $Status; model = $UsedModel
-  scheduleSlot = $ScheduleLabel; memoryCount = $MemoryNotes.Count
+  source = "brain"; updatedAt = $NowDt.ToString("o"); status = $Status; model = $UsedModel
+  scheduleSlot = $ScheduleLabel; scheduleTimes = $ScheduleTimesArr; memoryCount = $MemoryNotes.Count
   headline = $Headline; brief = $Brief; focusThread = $FocusThread
-  pulseCards = $PulseCards; priorities = $Priorities
+  editions = $AllEditions; pulseCards = $PulseCards; priorities = $Priorities
 }
 Write-Utf8Atomic -TargetPath $OutPath -Content ($Payload | ConvertTo-Json -Depth 8)
-Write-Host "[AI BRAIN] Updated data/brain.json via $UsedModel" -ForegroundColor Green
+Write-Host "[AI BRAIN] Updated data/brain.json ($EdLabel @ $SlotHHmm) via $UsedModel" -ForegroundColor Green

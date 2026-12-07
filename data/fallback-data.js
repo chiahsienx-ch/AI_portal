@@ -20,10 +20,52 @@ window.PORTAL_FALLBACK_DATA = {
     status: "demo",
     model: "local-rule-preview",
     scheduleSlot: "排程 08:30 / 13:30 / 17:30",
+    scheduleTimes: ["08:30", "13:30", "17:30"],
     memoryCount: 4,
-    headline: "主動脈絡建議：IT 測試環境已核准，優先回覆回條並備妥明早 10:00 Claire 同步畫面。",
+    headline: "晚間收尾整理：IT 測試環境已核准，優先回覆檢核回條並備妥明早 10:00 Claire 同步畫面。",
     brief: "結合 4 篇 Obsidian 外部記憶筆記與近期信件／Teams 動態：\n1. AI Portal 本機測試權限已核准，回覆檢核回條後即可在公司電腦啟用。\n2. Q4 交付 UAT 名單與壓測報告須於明日 14:00 前對齊簽核。\n3. 夜間批次排程已調整至 03:30 並恢復正常，明早 09:00 複查日誌即可。",
     focusThread: "ai-portal",
+    editions: [
+      {
+        id: "ed-1730",
+        slot: "17:30",
+        label: "晚間收尾報告",
+        generatedAt: "2026-12-07T17:30:00+08:00",
+        sourceStats: "彙整 4 篇筆記 · 4 封信件 · 4 則 Teams",
+        summary: "IT 已正式核准本機測試埠 127.0.0.1:8765，建議下班前回覆檢核回條，並預先確認 Q4 UAT 帳號名單。",
+        bullets: [
+          { tag: "需回覆", text: "Alex 核准本機開發與唯讀同步環境，回覆安全檢核回條後即可於公司電腦部署。", targetSource: "email", targetId: "mail-001", thread: "ai-portal" },
+          { tag: "明日會議", text: "Claire 於 Core-Eng @提及敲定明早 10:00 同步座艙畫面與 JSON 契約，建議搭配交接手冊簡報。", targetSource: "teams", targetId: "teams-001", thread: "ai-portal" },
+          { tag: "截止風險", text: "Evelyn 催收 Q4 UAT 測試帳號（明日 14:00 截止），Kevin 已將壓測報告上傳待簽核。", targetSource: "email", targetId: "mail-002", thread: "q4-release" }
+        ]
+      },
+      {
+        id: "ed-1330",
+        slot: "13:30",
+        label: "午間脈絡更新",
+        generatedAt: "2026-12-07T13:30:00+08:00",
+        sourceStats: "彙整 4 篇筆記 · 2 封信件 · 2 則 Teams",
+        summary: "夜間批次補跑任務全數通過，下午重點轉往 Q4 檢核清單與內網地端推論端點測試。",
+        bullets: [
+          { tag: "維運安心", text: "夜間批次 12/12 成功、錯誤率 0%，03:30 新排程與 3 次重試機制已穩定生效。", targetSource: "email", targetId: "mail-003", thread: "ops-monitor" },
+          { tag: "內網資源", text: "Ryan 分享公司內網已更新地端模型 HTTP 端點，後續可直接串入 sync_ai_brain.ps1。", targetSource: "teams", targetId: "teams-004", thread: "ai-portal" },
+          { tag: "進度追蹤", text: "Q4 核心 API 整合達 85%，需留意下週到期的第三方憑證換發排程。", targetSource: "obsidian", targetId: "obs-002", thread: "q4-release" }
+        ]
+      },
+      {
+        id: "ed-0830",
+        slot: "08:30",
+        label: "晨間重點早報",
+        generatedAt: "2026-12-07T08:30:00+08:00",
+        sourceStats: "彙整 4 篇筆記 · 1 封信件 · 1 則 Teams",
+        summary: "今日主軸為整理地端工作入口架構與準備週會案例，先複查夜間報表日誌確認維運狀態。",
+        bullets: [
+          { tag: "架構推進", text: "AI Portal 已完成 5 份標準 JSON 合約與原子寫檔機制，待於公司機執行 probe_env.bat。", targetSource: "obsidian", targetId: "obs-001", thread: "ai-portal" },
+          { tag: "例行檢核", text: "對照夜間批次 Runbook，今日 09:00 需複查調整後首次執行日誌並持續觀察 3 天。", targetSource: "obsidian", targetId: "obs-003", thread: "ops-monitor" },
+          { tag: "週會預覽", text: "David 寄出週五地端 AI 效率分享預覽簡報，可補充標準化轉檔腳本實例。", targetSource: "email", targetId: "mail-004", thread: "ai-portal" }
+        ]
+      }
+    ],
     pulseCards: [
       {
         id: "pulse-001",

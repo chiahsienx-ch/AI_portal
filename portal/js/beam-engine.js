@@ -91,9 +91,18 @@
     ].join(" ");
   }
 
+  function resolveTraceColors(accent) {
+    if (accent && String(accent).startsWith("#")) {
+      return { color: accent, glowColor: accent, sparkColor: "#eef6ff" };
+    }
+    if (accent === "orange") {
+      return { color: "#fb923c", glowColor: "#e8732a", sparkColor: "#ffd8b8" };
+    }
+    return { color: "#60a5fa", glowColor: "#4f8ef7", sparkColor: "#d4e7ff" };
+  }
+
   function drawTrace(x1, y1, x2, y2, accent, opts) {
-    const color = accent === "orange" ? "#fb923c" : "#60a5fa";
-    const glowColor = accent === "orange" ? "#e8732a" : "#4f8ef7";
+    const { color, glowColor, sparkColor } = resolveTraceColors(accent);
     const laneOffset = (opts && opts.laneOffset) || 0;
     const d = buildPcbPath(x1, y1, x2, y2, laneOffset);
     const pathId = `pcb-p-${Math.random().toString(36).slice(2, 9)}`;
@@ -142,7 +151,7 @@
     if (!calmMode) {
       const spark = createSvgEl("circle", {
         r: "2.3",
-        fill: accent === "orange" ? "#ffd8b8" : "#d4e7ff",
+        fill: sparkColor,
         filter: "url(#pcb-glow)"
       });
       const motion = createSvgEl("animateMotion", {
@@ -164,12 +173,13 @@
   function parseMeta(el) {
     const thread = (el.dataset.thread || "").trim().toLowerCase();
     const source = (el.dataset.source || "").trim().toLowerCase();
+    const folder = (el.dataset.folder || "").trim().toLowerCase();
     const tags = (el.dataset.tags || "")
       .split(",")
       .map((t) => t.trim().toLowerCase())
       .filter(Boolean);
     const accent = el.dataset.accent || (thread === "q4-release" ? "blue" : "orange");
-    return { thread, source, tags, accent };
+    return { thread, source, folder, tags, accent };
   }
 
   function hasGenuineMatch(a, b) {
@@ -208,7 +218,7 @@
     const torusPanel = document.getElementById("torus-panel");
 
     allLinkTiles = Array.from(document.querySelectorAll(".link-tile")).filter(isVisibleInViewport);
-    allCards = Array.from(document.querySelectorAll(".pulse-card, .stream-card")).filter(isVisibleInViewport);
+    allCards = Array.from(document.querySelectorAll(".brief-bullet, .pulse-card, .stream-card")).filter(isVisibleInViewport);
 
     const matchedNodes = [];
 
@@ -337,19 +347,25 @@
     const torusLeftX = torusRect.left;
     const torusMidY = torusRect.top + torusRect.height * 0.5;
     const key = String(cluster.key || "").toLowerCase();
-    const isSourceMode = cluster.kind === "source";
+    const kind = cluster.kind || "thread";
+    const traceColor = cluster.colorHex || cluster.accent || "blue";
 
-    const cards = Array.from(document.querySelectorAll(".pulse-card, .stream-card")).filter(isVisibleInViewport);
+    const cards = Array.from(document.querySelectorAll(".brief-bullet, .pulse-card, .stream-card")).filter(isVisibleInViewport);
     const links = Array.from(document.querySelectorAll(".link-tile")).filter(isVisibleInViewport);
 
     const matchedCards = cards.filter((c) => {
       const m = parseMeta(c);
-      return isSourceMode ? m.source === key : m.thread === key;
+      if (kind === "source") return m.source === key;
+      if (kind === "tag") return m.tags.includes(key);
+      if (kind === "folder") return m.source === "obsidian" && (m.folder === key || m.folder.startsWith(key + "/"));
+      return m.thread === key;
     });
 
     const matchedLinks = links.filter((l) => {
       const m = parseMeta(l);
-      return isSourceMode ? m.tags.includes(key) : m.thread === key;
+      if (kind === "source" || kind === "tag") return m.tags.includes(key);
+      if (kind === "folder") return m.tags.includes("obsidian") || m.tags.some((tg) => key.includes(tg));
+      return m.thread === key;
     });
 
     cards.forEach((c) => {
@@ -364,7 +380,7 @@
     matchedCards.slice(0, 5).forEach((card, idx) => {
       const dst = getEdgePoint(card, "left");
       if (dst) {
-        drawTrace(torusRightX, torusMidY + (idx - 2) * 14, dst.x, dst.y, cluster.accent, {
+        drawTrace(torusRightX, torusMidY + (idx - 2) * 14, dst.x, dst.y, traceColor, {
           laneOffset: (idx - 2) * 3,
           dur: 3.3 + idx * 0.25
         });
@@ -374,7 +390,7 @@
     matchedLinks.filter((l) => l.closest(".rail-left")).slice(0, 4).forEach((tile, idx) => {
       const src = getEdgePoint(tile, "right");
       if (src) {
-        drawTrace(src.x, src.y, torusLeftX, src.y, cluster.accent, {
+        drawTrace(src.x, src.y, torusLeftX, src.y, traceColor, {
           laneOffset: (idx - 1) * 3,
           dur: 3.6 + idx * 0.25
         });

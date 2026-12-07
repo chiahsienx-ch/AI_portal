@@ -86,17 +86,19 @@
 
       <!-- Center Main Stage: 42% 3D Knowledge Torus | 58% Pulse + Unified Stream -->
       <section class="center-stage">
-        <!-- Left Column: 3D Real-Data Knowledge Torus -->
-        <article id="torus-panel" class="glass-panel torus-panel" aria-label="知識星環">
+        <!-- Left Column: 3D Real-Data Supernova Knowledge Nebula -->
+        <article id="torus-panel" class="glass-panel torus-panel" aria-label="知識星雲">
           <div class="panel-header">
             <div class="panel-title-wrap">
-              <span class="panel-sigil is-orange">◎</span>
-              <h2 class="panel-title">知識星環</h2>
+              <span class="panel-sigil is-orange">✦</span>
+              <h2 class="panel-title">知識星雲</h2>
               <span id="torus-summary" class="panel-meta">--</span>
             </div>
-            <div class="segmented" role="tablist" aria-label="星環分群模式">
-              <button type="button" class="seg-btn is-active" data-torus-mode="thread" role="tab" aria-selected="true">按脈絡</button>
-              <button type="button" class="seg-btn" data-torus-mode="source" role="tab" aria-selected="false">按來源</button>
+            <div class="segmented" role="tablist" aria-label="星雲分群模式">
+              <button type="button" class="seg-btn is-active" data-torus-mode="thread" role="tab" aria-selected="true">脈絡</button>
+              <button type="button" class="seg-btn" data-torus-mode="folder" role="tab" aria-selected="false">分組</button>
+              <button type="button" class="seg-btn" data-torus-mode="tag" role="tab" aria-selected="false">標籤</button>
+              <button type="button" class="seg-btn" data-torus-mode="source" role="tab" aria-selected="false">來源</button>
             </div>
           </div>
 
@@ -114,37 +116,44 @@
 
         <!-- Right Column: Proactive Pulse + Unified Stream -->
         <div class="right-column">
-          <!-- Top: Proactive Pulse Assistant -->
-          <article id="ai-brain-bar" class="glass-panel pulse-panel" aria-label="PULSE 主動助理">
+          <!-- Top: Scheduled AI Assistant Briefing Desk -->
+          <article id="ai-brain-bar" class="glass-panel pulse-panel" aria-label="AI 助理定期報告">
             <div class="panel-header pulse-header">
               <div class="panel-title-wrap">
                 <span class="panel-sigil is-orange">✦</span>
-                <h2 class="panel-title">PULSE 主動助理</h2>
-                <span id="pulse-schedule" class="meta-chip" title="背景排程簡報時段">--</span>
+                <h2 class="panel-title">AI 助理定期報告</h2>
+                <span id="brief-countdown" class="meta-chip is-schedule" title="背景排程自動彙整時間">排程待命中</span>
                 <span id="pulse-memory-count" class="meta-chip is-blue" title="已檢索公司 Obsidian 外部記憶篇數">❖ -- 記憶</span>
                 <span id="pulse-model" class="meta-chip is-muted">--</span>
               </div>
               <div class="pulse-actions">
-                <button id="btn-restore-dismissed" type="button" class="mini-btn is-hidden" title="恢復今日已收起的提示">復原已收起</button>
-                <button id="btn-refresh-brief" type="button" class="mini-btn" title="立即觸發地端 AI 重新整理簡報">刷新</button>
-                <button id="btn-open-chat" type="button" class="mini-btn is-accent" title="開啟地端大腦對話">對話</button>
-                <button id="btn-open-ingest" type="button" class="mini-btn" title="快速貼入訊息或寫回 Obsidian">貼入 / 寫回</button>
+                <button id="btn-restore-dismissed" type="button" class="mini-btn is-hidden" title="恢復今日已收起的提醒">復原已收起</button>
+                <button id="btn-refresh-brief" type="button" class="mini-btn" title="立即觸發地端助理重新彙整一份新報告">立即整理</button>
+                <button id="btn-save-edition" type="button" class="mini-btn" title="將本份定期報告存進公司 Obsidian 洞察筆記">存進筆記</button>
+                <button id="btn-open-chat" type="button" class="mini-btn is-accent" title="與地端助理對話">問助理</button>
               </div>
             </div>
 
-            <!-- Live Rotating Real-Data Ticker -->
-            <div id="pulse-ticker" class="pulse-ticker">
-              <span class="ticker-dot" aria-hidden="true"></span>
-              <button id="ticker-text" type="button" class="ticker-text" title="點擊檢視對應事項或完整簡報">載入主動脈絡中...</button>
-              <div class="ticker-nav">
-                <span id="ticker-index" class="ticker-index">1/1</span>
-                <button id="btn-ticker-prev" type="button" class="icon-mini" aria-label="上一則">‹</button>
-                <button id="btn-ticker-next" type="button" class="icon-mini" aria-label="下一則">›</button>
-              </div>
+            <!-- Scheduled Report Editions Bar (Morning / Midday / Evening) -->
+            <div class="edition-strip">
+              <div id="edition-tabs" class="edition-tabs" role="tablist" aria-label="定期報告期別"></div>
+              <span id="edition-source-stats" class="edition-stats">--</span>
             </div>
 
-            <!-- 2x2 Proactive Briefing Cards -->
-            <div id="pulse-cards-grid" class="pulse-cards-grid"></div>
+            <!-- Two-Column Executive Briefing Desk: Synthesized Report | Actionable Reminders -->
+            <div class="briefing-desk">
+              <div class="briefing-report-col">
+                <div id="edition-summary" class="edition-summary">正在讀取助理定期報告...</div>
+                <div id="edition-bullets" class="edition-bullets"></div>
+              </div>
+              <div class="briefing-reminders-col">
+                <div class="reminders-eyebrow">
+                  <span>助理待辦追蹤</span>
+                  <button id="btn-open-ingest" type="button" class="link-mini" title="快速貼入新訊息或寫回日誌">+ 貼入 / 寫回</button>
+                </div>
+                <div id="pulse-cards-grid" class="pulse-cards-list"></div>
+              </div>
+            </div>
           </article>
 
           <!-- Bottom: Unified Stream (Obsidian + Email + Teams) -->
